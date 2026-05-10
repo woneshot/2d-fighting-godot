@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://buh8d8ghu88xn"]
+
+[ext_resource type="Shader" uid="uid://3oty0jbyu0hx" path="res://shaders/palette_swap.gdshader" id="1_b6g25"]
+[ext_resource type="Texture2D" uid="uid://bhsxpk20640ny" path="res://assets/sprites/knight/alt.png" id="2_b6g25"]
+[ext_resource type="Texture2D" uid="uid://bfff3shpokp63" path="res://assets/sprites/knight/orig.png" id="3_dt1yf"]
+
+[resource]
+shader = ExtResource("1_b6g25")
+shader_parameter/original_palette = ExtResource("3_dt1yf")
+shader_parameter/alt_palette = ExtResource("2_b6g25")
+shader_parameter/threshold = 0.0

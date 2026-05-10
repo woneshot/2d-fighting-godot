@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d13256itaafuv"]
+
+[ext_resource type="Script" uid="uid://ddyi4v2ir0q4n" path="res://vfx/dust_particles.gd" id="1_p7ug3"]
+
+[sub_resource type="Gradient" id="Gradient_cnhs1"]
+colors = PackedColorArray(1, 1, 1, 0.6509804, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_p7ug3"]
+gradient = SubResource("Gradient_cnhs1")
+
+[sub_resource type="Curve" id="Curve_kbhvn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_4fkaw"]
+curve = SubResource("Curve_kbhvn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g2asa"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 0.5, 1)
+emission_shape = 3
+emission_box_extents = Vector3(10, 2, 1)
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 30.0
+initial_velocity_max = 100.0
+gravity = Vector3(0, 98, 0)
+damping_min = 150.0
+damping_max = 150.0
+scale_min = 2.0
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_4fkaw")
+color_ramp = SubResource("GradientTexture1D_p7ug3")
+
+[node name="GPUParticles2D" type="GPUParticles2D" unique_id=1141986762]
+emitting = false
+lifetime = 0.2
+one_shot = true
+speed_scale = 0.6
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_g2asa")
+script = ExtResource("1_p7ug3")

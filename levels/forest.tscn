@@ -1,0 +1,405 @@
+[gd_scene format=3 uid="uid://c7bukairutrvn"]
+
+[ext_resource type="Texture2D" uid="uid://b1syncgyfrqks" path="res://bgs/PNG/Battleground3/Bright/sky.png" id="1_1wu5g"]
+[ext_resource type="Script" uid="uid://davjkyrrpt1uo" path="res://levels/main_arena.gd" id="1_3xh4f"]
+[ext_resource type="Texture2D" uid="uid://sjya14thqag5" path="res://bgs/PNG/Battleground3/Bright/jungle_bg.png" id="2_3xh4f"]
+[ext_resource type="Texture2D" uid="uid://sjhuk354yqwk" path="res://bgs/PNG/Battleground3/Bright/grasses.png" id="3_let1y"]
+[ext_resource type="Texture2D" uid="uid://dfm60iutjw1gb" path="res://bgs/PNG/Battleground3/Bright/grass&road.png" id="4_g87af"]
+[ext_resource type="Texture2D" uid="uid://d3xs5bvx7tgg" path="res://bgs/PNG/Battleground3/Bright/fireflys.png" id="5_q7hb7"]
+[ext_resource type="Texture2D" uid="uid://bx8mwt37v8tpv" path="res://bgs/PNG/Battleground3/Bright/tree_face.png" id="6_7ihad"]
+[ext_resource type="Texture2D" uid="uid://vud0dd38y5b6" path="res://bgs/PNG/Battleground3/Bright/lianas.png" id="7_l0rgr"]
+[ext_resource type="PackedScene" uid="uid://ckqw3s163ehdm" path="res://ui/BattleUI.tscn" id="8_mqofo"]
+[ext_resource type="Script" uid="uid://ddyvhwxuinb1l" path="res://assets/light/scripts/svetlyachki.gd" id="10_q7hb7"]
+[ext_resource type="Texture2D" uid="uid://ce2vyurokm63w" path="res://assets/light/FREE Textures Of Light/32x32/32x32 textures (26).png" id="11_q7hb7"]
+[ext_resource type="Texture2D" uid="uid://tu4rnon4cgf5" path="res://assets/light/FREE Textures Of Light/32x32/32x32 textures (41).png" id="12_q7hb7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bsoi"]
+size = Vector2(20, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_odn1r"]
+
+[sub_resource type="Environment" id="Environment_g87af"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.1
+glow_blend_mode = 0
+
+[sub_resource type="Gradient" id="Gradient_qxxqi"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q7hb7"]
+gradient = SubResource("Gradient_qxxqi")
+width = 1000
+height = 500
+fill = 2
+
+[node name="Forest" type="Node2D" unique_id=133082039]
+script = ExtResource("1_3xh4f")
+
+[node name="Sky" type="ParallaxBackground" parent="." unique_id=1231883811]
+offset = Vector2(320, 180)
+scale = Vector2(0.2, 0.2)
+transform = Transform2D(0.2, 0, 0, 0.2, 320, 180)
+
+[node name="bg" type="ParallaxLayer" parent="Sky" unique_id=672051633]
+position = Vector2(0, 364.99997)
+motion_scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/bg" unique_id=1400201255]
+position = Vector2(0, -415)
+texture = ExtResource("1_1wu5g")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sky/bg" unique_id=1399935876]
+position = Vector2(1894.9999, -415)
+texture = ExtResource("1_1wu5g")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sky/bg" unique_id=1095154462]
+position = Vector2(-1794.9999, -415)
+texture = ExtResource("1_1wu5g")
+
+[node name="mountains" type="ParallaxLayer" parent="Sky" unique_id=1927616125]
+position = Vector2(0, 364.99997)
+motion_scale = Vector2(0.6, 0.6)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/mountains" unique_id=1506863962]
+position = Vector2(0, -415)
+texture = ExtResource("2_3xh4f")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sky/mountains" unique_id=489993677]
+position = Vector2(1894.9999, -415)
+texture = ExtResource("2_3xh4f")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sky/mountains" unique_id=802173269]
+position = Vector2(-1794.9999, -415)
+texture = ExtResource("2_3xh4f")
+
+[node name="Static_bg" type="Node2D" parent="." unique_id=1580223225]
+
+[node name="Wall_bg" type="StaticBody2D" parent="Static_bg" unique_id=1114358813]
+position = Vector2(320, 349)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=2129532540]
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_let1y")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=1602429737]
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_let1y")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=988850306]
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_let1y")
+
+[node name="Floor" type="StaticBody2D" parent="Static_bg" unique_id=662689824]
+position = Vector2(320, 350)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Floor" unique_id=653650687]
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_g87af")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Floor" unique_id=236637509]
+texture_filter = 1
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_g87af")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Floor" unique_id=49038454]
+texture_filter = 1
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_g87af")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Static_bg/Floor" unique_id=1622608328]
+position = Vector2(0, -78)
+scale = Vector2(33.99, 1)
+shape = SubResource("RectangleShape2D_8bsoi")
+
+[node name="Coloumns" type="StaticBody2D" parent="Static_bg" unique_id=1118105769]
+position = Vector2(321, 398)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=817036118]
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_q7hb7")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=1858503318]
+texture_filter = 1
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_q7hb7")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=841789134]
+texture_filter = 1
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_q7hb7")
+
+[node name="Dragon" type="StaticBody2D" parent="Static_bg" unique_id=1976526475]
+position = Vector2(320, 368.25)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Dragon" unique_id=943362356]
+texture_filter = 2
+position = Vector2(0, -142.44446)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_7ihad")
+
+[node name="Candeliars" type="StaticBody2D" parent="Static_bg" unique_id=630698503]
+position = Vector2(320, 336)
+collision_mask = 0
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Candeliars" unique_id=601454129]
+position = Vector2(192, -136.00002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_l0rgr")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Candeliars" unique_id=1566269730]
+position = Vector2(-192, -136.00002)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_l0rgr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1398345883]
+position = Vector2(320, 200)
+zoom = Vector2(1.67, 1.67)
+limit_left = 0
+limit_right = 640
+position_smoothing_enabled = true
+
+[node name="CameraWalls" type="StaticBody2D" parent="Camera2D" unique_id=1033976915]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Camera2D/CameraWalls" unique_id=1532243629]
+position = Vector2(-199, -33)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_odn1r")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Camera2D/CameraWalls" unique_id=2073893400]
+position = Vector2(199, -32)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_odn1r")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=663200391]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=346224529]
+position = Vector2(0, 168)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_odn1r")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=1811197334]
+position = Vector2(640, 168.00002)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_odn1r")
+
+[node name="BattleUI" parent="." unique_id=746035797 instance=ExtResource("8_mqofo")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=440010893]
+environment = SubResource("Environment_g87af")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1036416900]
+position = Vector2(243, 161)
+color = Color(0.5255261, 0.6156555, 0.391036, 1)
+energy = 0.45
+blend_mode = 2
+
+[node name="FightersLight" type="PointLight2D" parent="." unique_id=1877402145]
+light_mask = 2
+position = Vector2(563, 353)
+color = Color(0.7490196, 0.827451, 0.59607846, 1)
+energy = 0.25
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_q7hb7")
+
+[node name="svetlyachki" type="Node2D" parent="." unique_id=858902171]
+script = ExtResource("10_q7hb7")
+min_energy = 0.8
+max_energy = 1.2
+flicker_speed = 1.0
+
+[node name="PointLight2D" type="PointLight2D" parent="svetlyachki" unique_id=1270530382]
+position = Vector2(255, 239)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D2" type="PointLight2D" parent="svetlyachki" unique_id=1591543132]
+position = Vector2(212, 179)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D3" type="PointLight2D" parent="svetlyachki" unique_id=781824287]
+position = Vector2(158, 154)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D4" type="PointLight2D" parent="svetlyachki" unique_id=559919169]
+position = Vector2(121, 185)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D5" type="PointLight2D" parent="svetlyachki" unique_id=1309808484]
+position = Vector2(148, 202)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D6" type="PointLight2D" parent="svetlyachki" unique_id=1072853165]
+position = Vector2(265, 133)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D7" type="PointLight2D" parent="svetlyachki" unique_id=1055381378]
+position = Vector2(81, 207)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D8" type="PointLight2D" parent="svetlyachki" unique_id=1279734368]
+position = Vector2(39, 171)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D9" type="PointLight2D" parent="svetlyachki" unique_id=20706409]
+position = Vector2(89, 164)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D10" type="PointLight2D" parent="svetlyachki" unique_id=1761276080]
+position = Vector2(415, 175)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D11" type="PointLight2D" parent="svetlyachki" unique_id=1323650449]
+position = Vector2(397, 148)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D12" type="PointLight2D" parent="svetlyachki" unique_id=159396976]
+position = Vector2(471, 171)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D13" type="PointLight2D" parent="svetlyachki" unique_id=1127949643]
+position = Vector2(423, 213)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D14" type="PointLight2D" parent="svetlyachki" unique_id=1483703910]
+position = Vector2(514, 207)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D15" type="PointLight2D" parent="svetlyachki" unique_id=154250727]
+position = Vector2(554, 185)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D16" type="PointLight2D" parent="svetlyachki" unique_id=755048092]
+position = Vector2(590, 155)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("12_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D17" type="PointLight2D" parent="svetlyachki" unique_id=769270994]
+position = Vector2(580, 203)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D18" type="PointLight2D" parent="svetlyachki" unique_id=956234539]
+position = Vector2(644, 179)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D19" type="PointLight2D" parent="svetlyachki" unique_id=658471073]
+position = Vector2(398, 148)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D20" type="PointLight2D" parent="svetlyachki" unique_id=251276053]
+position = Vector2(481, 125)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D21" type="PointLight2D" parent="svetlyachki" unique_id=465920498]
+position = Vector2(557, 138)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5
+
+[node name="PointLight2D22" type="PointLight2D" parent="svetlyachki" unique_id=980439001]
+z_index = 5
+position = Vector2(243, 161)
+color = Color(0.88235295, 0.8901961, 0.54901963, 1)
+energy = 1.5
+texture = ExtResource("11_q7hb7")
+offset = Vector2(0.49, -0.535)
+texture_scale = 0.5

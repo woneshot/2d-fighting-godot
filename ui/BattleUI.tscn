@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://ckqw3s163ehdm"]
+
+[ext_resource type="Texture2D" uid="uid://cl85s4u3t6hx4" path="res://assets/ui/hp_frame.png" id="1_4w0k0"]
+[ext_resource type="Script" uid="uid://bnnhkrdr857wa" path="res://ui/battle_ui.gd" id="1_x811w"]
+[ext_resource type="Texture2D" uid="uid://dxyaf277vyl7l" path="res://assets/ui/indicator_nonactive.png" id="3_7qhwb"]
+[ext_resource type="FontFile" uid="uid://c1of26t3cbs5h" path="res://assets/fonts/ARCADECLASSIC.TTF" id="4_mnyfj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x811w"]
+bg_color = Color(0.16924527, 0.16924533, 0.16924518, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7qhwb"]
+bg_color = Color(0.8192565, 0, 0.11446769, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4w0k0"]
+bg_color = Color(0, 0.78039217, 0.8862745, 1)
+
+[sub_resource type="Gradient" id="Gradient_mnyfj"]
+offsets = PackedFloat32Array(0, 0.9154676, 1)
+colors = PackedColorArray(1, 0.8, 0, 1, 0.86088204, 0.1336981, 0, 1, 0.8722999, 0.18838376, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wvpq2"]
+gradient = SubResource("Gradient_mnyfj")
+fill_to = Vector2(0, 1)
+
+[node name="BattleUI" type="CanvasLayer" unique_id=746035797]
+script = ExtResource("1_x811w")
+
+[node name="Control" type="Control" parent="." unique_id=1218865691]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.8)
+
+[node name="P1_HP_Bar" type="ProgressBar" parent="Control" unique_id=1022602381]
+layout_mode = 0
+offset_left = 28.999996
+offset_top = 29.444998
+offset_right = 179.0
+offset_bottom = 39.949997
+theme_override_styles/background = SubResource("StyleBoxFlat_x811w")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7qhwb")
+value = 100.0
+show_percentage = false
+
+[node name="P1_HP_Frame" type="TextureRect" parent="Control" unique_id=1250275874]
+texture_filter = 1
+layout_mode = 1
+offset_left = 16.0
+offset_top = 20.0
+offset_right = 269.33344
+offset_bottom = 60.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_4w0k0")
+expand_mode = 3
+
+[node name="P2_HP_Bar" type="ProgressBar" parent="Control" unique_id=831525301]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 28.999998
+offset_right = 612.0
+offset_bottom = 39.589996
+theme_override_styles/background = SubResource("StyleBoxFlat_x811w")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7qhwb")
+value = 100.0
+fill_mode = 1
+show_percentage = false
+
+[node name="P2_HP_Frame" type="TextureRect" parent="Control" unique_id=1770131006]
+texture_filter = 1
+layout_mode = 1
+offset_left = 447.0
+offset_top = 20.0
+offset_right = 700.3335
+offset_bottom = 60.000015
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_4w0k0")
+expand_mode = 3
+flip_h = true
+metadata/_edit_use_anchors_ = true
+
+[node name="P1_GP_Bar" type="ProgressBar" parent="Control" unique_id=773557290]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 55.999996
+offset_right = 242.79999
+offset_bottom = 68.384995
+scale = Vector2(0.5, 0.5)
+theme_override_styles/background = SubResource("StyleBoxFlat_x811w")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4w0k0")
+value = 100.0
+show_percentage = false
+
+[node name="P1_GP_Frame" type="TextureRect" parent="Control" unique_id=1930437055]
+texture_filter = 1
+layout_mode = 1
+offset_left = 20.0
+offset_top = 49.999996
+offset_right = 273.33344
+offset_bottom = 90.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_4w0k0")
+expand_mode = 3
+
+[node name="P2_GP_Bar" type="ProgressBar" parent="Control" unique_id=1386641297]
+layout_mode = 0
+offset_left = 505.0
+offset_top = 55.999996
+offset_right = 718.80005
+offset_bottom = 68.384995
+scale = Vector2(0.5, 0.5)
+theme_override_styles/background = SubResource("StyleBoxFlat_x811w")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4w0k0")
+value = 100.0
+fill_mode = 1
+show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[node name="P2_GP_Frame2" type="TextureRect" parent="Control" unique_id=1859992329]
+texture_filter = 1
+layout_mode = 1
+offset_left = 494.0
+offset_top = 49.999996
+offset_right = 747.3335
+offset_bottom = 90.000015
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_4w0k0")
+expand_mode = 3
+flip_h = true
+metadata/_edit_use_anchors_ = true
+
+[node name="P1_Wins_Container" type="HBoxContainer" parent="Control" unique_id=75518471]
+texture_filter = 1
+layout_mode = 0
+offset_left = 24.095
+offset_top = 72.0
+offset_right = 68.09503
+offset_bottom = 112.0
+theme_override_constants/separation = 2
+
+[node name="P1_Win1" type="TextureRect" parent="Control/P1_Wins_Container" unique_id=1362153234]
+layout_mode = 2
+texture = ExtResource("3_7qhwb")
+stretch_mode = 2
+
+[node name="P1_Win2" type="TextureRect" parent="Control/P1_Wins_Container" unique_id=624196088]
+layout_mode = 2
+texture = ExtResource("3_7qhwb")
+stretch_mode = 2
+
+[node name="P2_Wins_Container" type="HBoxContainer" parent="Control" unique_id=2077983985]
+texture_filter = 1
+layout_mode = 0
+offset_left = 578.45
+offset_top = 72.0
+offset_right = 618.45
+offset_bottom = 112.0
+alignment = 2
+
+[node name="P2_Win2" type="TextureRect" parent="Control/P2_Wins_Container" unique_id=1493780836]
+layout_mode = 2
+texture = ExtResource("3_7qhwb")
+stretch_mode = 2
+
+[node name="P2_Win1" type="TextureRect" parent="Control/P2_Wins_Container" unique_id=727271870]
+layout_mode = 2
+texture = ExtResource("3_7qhwb")
+stretch_mode = 2
+
+[node name="AnnouncerText" type="Label" parent="Control" unique_id=1337510435]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -70.0
+offset_right = 128.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(110, 32)
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.16862746, 0.05882353, 0, 1)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_mnyfj")
+theme_override_font_sizes/font_size = 64
+text = "ROUND 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextFill" type="Label" parent="Control/AnnouncerText" unique_id=146943016]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -32.5
+offset_right = 320.0
+offset_bottom = 32.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(110, 32)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_mnyfj")
+theme_override_font_sizes/font_size = 64
+text = "ROUND 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Control/AnnouncerText/TextFill" unique_id=1388001508]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -32.0
+offset_right = 320.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_wvpq2")
+expand_mode = 1
+
+[node name="ExitPrompt" type="Label" parent="Control" unique_id=632411340]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 410.0
+offset_right = 454.0
+offset_bottom = 433.0
+theme_override_colors/font_color = Color(0.9372549, 0.5254902, 0.07058824, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_mnyfj")
+text = "PRESS  SPACE  TO  RETURN  to   MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextFill" type="Label" parent="Control/ExitPrompt" unique_id=1939244667]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -9.0
+offset_top = -20.499985
+offset_right = 10.0
+offset_bottom = -3.4999847
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(110, 32)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_mnyfj")
+theme_override_font_sizes/font_size = 16
+text = "PRESS  SPACE  TO  RETURN  to   MENU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Control/ExitPrompt/TextFill" unique_id=2044271092]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -32.0
+offset_right = 320.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_wvpq2")
+expand_mode = 1
+
+[node name="AnnouncerVoice" type="AudioStreamPlayer" parent="." unique_id=679276329]
+bus = &"SFX"

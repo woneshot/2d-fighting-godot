@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://mipyjqafkc07"]
+
+[ext_resource type="Script" uid="uid://davjkyrrpt1uo" path="res://levels/main_arena.gd" id="1_camek"]
+[ext_resource type="Texture2D" uid="uid://dpivc1sjaujkb" path="res://bgs/PNG/Battleground1/Bright/sky.png" id="2_sa8dh"]
+[ext_resource type="Texture2D" uid="uid://1i0to52lrtkt" path="res://bgs/PNG/Battleground1/Bright/ruins_bg.png" id="3_3xcpt"]
+[ext_resource type="Texture2D" uid="uid://bb4igfs7k8ufh" path="res://bgs/PNG/Battleground1/Bright/hills&trees.png" id="4_qfe6t"]
+[ext_resource type="Texture2D" uid="uid://cbb26awfv0oom" path="res://bgs/PNG/Battleground1/Bright/ruins2.png" id="5_fkcqn"]
+[ext_resource type="Texture2D" uid="uid://uqigpeajprn2" path="res://bgs/PNG/Battleground1/Bright/ruins.png" id="6_bx2vf"]
+[ext_resource type="Texture2D" uid="uid://crmtq21ja0bfa" path="res://bgs/PNG/Battleground1/Bright/stones&grass.png" id="7_yvr64"]
+[ext_resource type="Texture2D" uid="uid://dsbir61hekk0c" path="res://bgs/PNG/Battleground2/Bright/columns&falgs.png" id="8_4fdiq"]
+[ext_resource type="Texture2D" uid="uid://brgjpg1wxaak4" path="res://bgs/PNG/Battleground1/Bright/statue.png" id="9_wxmcg"]
+[ext_resource type="Texture2D" uid="uid://cyx7bfff3s4bi" path="res://bgs/PNG/Battleground2/Bright/candeliar.png" id="10_hvebt"]
+[ext_resource type="PackedScene" uid="uid://ckqw3s163ehdm" path="res://ui/BattleUI.tscn" id="11_vb2id"]
+[ext_resource type="Texture2D" uid="uid://b6x8mfyogy1wd" path="res://assets/light/FREE Textures Of Light/64x64/64x64 textures (26).png" id="12_sa8dh"]
+[ext_resource type="Script" uid="uid://806hlgkqlq2y" path="res://assets/light/scripts/sin_light.gd" id="13_3xcpt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vhck"]
+size = Vector2(20, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0nx85"]
+
+[sub_resource type="Environment" id="Environment_camek"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.1
+glow_blend_mode = 0
+
+[sub_resource type="Gradient" id="Gradient_bx2vf"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sa8dh"]
+gradient = SubResource("Gradient_bx2vf")
+width = 1000
+height = 500
+fill = 2
+
+[node name="Ruins" type="Node2D" unique_id=1463543338]
+script = ExtResource("1_camek")
+
+[node name="Sky" type="ParallaxBackground" parent="." unique_id=1069029165]
+offset = Vector2(320, 180)
+scale = Vector2(0.2, 0.2)
+transform = Transform2D(0.2, 0, 0, 0.2, 320, 180)
+
+[node name="bg" type="ParallaxLayer" parent="Sky" unique_id=500934506]
+position = Vector2(0, 364.99997)
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/bg" unique_id=1673908799]
+position = Vector2(0, -415)
+texture = ExtResource("2_sa8dh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sky/bg" unique_id=527921298]
+position = Vector2(1894.9999, -415)
+texture = ExtResource("2_sa8dh")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sky/bg" unique_id=749887530]
+position = Vector2(-1794.9999, -415)
+texture = ExtResource("2_sa8dh")
+
+[node name="mountains" type="ParallaxLayer" parent="Sky" unique_id=1778596719]
+position = Vector2(0, 364.99997)
+motion_scale = Vector2(0.4, 0.4)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/mountains" unique_id=898682020]
+position = Vector2(0, -415)
+texture = ExtResource("3_3xcpt")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sky/mountains" unique_id=1636795762]
+position = Vector2(1894.9999, -415)
+texture = ExtResource("3_3xcpt")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sky/mountains" unique_id=1919805803]
+position = Vector2(-1794.9999, -415)
+texture = ExtResource("3_3xcpt")
+
+[node name="mountains2" type="ParallaxLayer" parent="Sky" unique_id=957176682]
+position = Vector2(0, 540)
+scale = Vector2(1.2, 1.2)
+motion_scale = Vector2(0.8, 0.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/mountains2" unique_id=1239584743]
+position = Vector2(0, -415)
+texture = ExtResource("3_3xcpt")
+flip_h = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sky/mountains2" unique_id=449458039]
+position = Vector2(1894.9999, -415)
+texture = ExtResource("3_3xcpt")
+flip_h = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sky/mountains2" unique_id=787208699]
+position = Vector2(-1794.9999, -415)
+texture = ExtResource("3_3xcpt")
+flip_h = true
+
+[node name="Static_bg" type="Node2D" parent="." unique_id=1449449286]
+
+[node name="trees" type="StaticBody2D" parent="Static_bg" unique_id=948941612]
+position = Vector2(320, 297)
+scale = Vector2(0.235, 0.235)
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/trees" unique_id=1761717517]
+position = Vector2(0, -415)
+texture = ExtResource("4_qfe6t")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/trees" unique_id=1810089621]
+position = Vector2(1894.9999, -415)
+texture = ExtResource("4_qfe6t")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/trees" unique_id=1860851642]
+position = Vector2(-1794.9999, -415)
+texture = ExtResource("4_qfe6t")
+
+[node name="Wall_bg" type="StaticBody2D" parent="Static_bg" unique_id=1543152118]
+position = Vector2(320, 337)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=847837855]
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_fkcqn")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=1147715670]
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_fkcqn")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=148876218]
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_fkcqn")
+
+[node name="Wall_bg2" type="StaticBody2D" parent="Static_bg" unique_id=1095816388]
+position = Vector2(320, 361)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Wall_bg2" unique_id=1590090813]
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_bx2vf")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Wall_bg2" unique_id=64195384]
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_bx2vf")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Wall_bg2" unique_id=706956520]
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_bx2vf")
+
+[node name="Floor" type="StaticBody2D" parent="Static_bg" unique_id=1845358947]
+position = Vector2(320, 354)
+scale = Vector2(1, 0.915)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Floor" unique_id=633964164]
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_yvr64")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Floor" unique_id=765776943]
+texture_filter = 1
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_yvr64")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Floor" unique_id=1260076238]
+texture_filter = 1
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_yvr64")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Static_bg/Floor" unique_id=93779847]
+position = Vector2(0, -82)
+scale = Vector2(33.99, 1)
+shape = SubResource("RectangleShape2D_3vhck")
+
+[node name="Coloumns" type="StaticBody2D" parent="Static_bg" unique_id=1390100646]
+visible = false
+position = Vector2(320, 368.25)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=383803504]
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_4fdiq")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=1319782968]
+texture_filter = 1
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_4fdiq")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=286761725]
+texture_filter = 1
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_4fdiq")
+
+[node name="Statue" type="StaticBody2D" parent="Static_bg" unique_id=33753163]
+position = Vector2(259, 376)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Statue" unique_id=855417228]
+texture_filter = 2
+position = Vector2(0, -138.8889)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("9_wxmcg")
+
+[node name="Candeliars" type="StaticBody2D" parent="Static_bg" unique_id=649957322]
+visible = false
+position = Vector2(320, 336)
+collision_mask = 0
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Candeliars" unique_id=1657341533]
+position = Vector2(270, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_hvebt")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Candeliars" unique_id=283290704]
+position = Vector2(-270, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_hvebt")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1276605743]
+position = Vector2(320, 200)
+zoom = Vector2(1.67, 1.67)
+limit_left = 0
+limit_right = 640
+position_smoothing_enabled = true
+
+[node name="CameraWalls" type="StaticBody2D" parent="Camera2D" unique_id=1090446348]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Camera2D/CameraWalls" unique_id=298652751]
+position = Vector2(-199, -33)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_0nx85")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Camera2D/CameraWalls" unique_id=730565599]
+position = Vector2(199, -32)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_0nx85")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1648150343]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1878281493]
+position = Vector2(0, 168)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_0nx85")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=193782973]
+position = Vector2(640, 168.00002)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_0nx85")
+
+[node name="BattleUI" parent="." unique_id=746035797 instance=ExtResource("11_vb2id")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1056352370]
+environment = SubResource("Environment_camek")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1105886307]
+color = Color(0.3696502, 0.6083587, 0.6816756, 1)
+energy = 0.45
+blend_mode = 2
+
+[node name="FightersLight" type="PointLight2D" parent="." unique_id=249320033]
+light_mask = 2
+position = Vector2(320, 192)
+color = Color(0.66520566, 0.86266464, 0.83835334, 1)
+energy = 0.3
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_sa8dh")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=200668797]
+light_mask = 2
+position = Vector2(293, 135)
+color = Color(0.3963759, 0.6640382, 0.4752959, 1)
+energy = 1.41
+texture = ExtResource("12_sa8dh")
+texture_scale = 0.7
+script = ExtResource("13_3xcpt")

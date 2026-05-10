@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://scs45qhu5xnv"]
+
+[sub_resource type="Gradient" id="Gradient_toyej"]
+offsets = PackedFloat32Array(0, 0.5392157, 1)
+colors = PackedColorArray(0.65882355, 0.0627451, 0, 1, 0.7549477, 0.07860138, 1.92523e-07, 1, 0.55437744, 0.045516588, 2.4065375e-07, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3xtdy"]
+gradient = SubResource("Gradient_toyej")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_toyej"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+direction = Vector3(1, -0.5, 0)
+spread = 90.0
+initial_velocity_min = 150.0
+initial_velocity_max = 350.0
+gravity = Vector3(0, 1500, 0)
+scale_max = 3.0
+color = Color(0.9132665, 0.104716025, 0, 1)
+color_ramp = SubResource("GradientTexture1D_3xtdy")
+turbulence_enabled = true
+
+[node name="BloodParticles" type="GPUParticles2D" unique_id=771185732]
+emitting = false
+amount = 25
+lifetime = 0.4
+one_shot = true
+preprocess = 0.05
+explosiveness = 0.85
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_toyej")

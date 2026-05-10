@@ -1,0 +1,577 @@
+[gd_scene format=3 uid="uid://cfugly6o87v8t"]
+
+[ext_resource type="Script" uid="uid://davjkyrrpt1uo" path="res://levels/main_arena.gd" id="1_6au3l"]
+[ext_resource type="Texture2D" uid="uid://cji8hr45fxw0o" path="res://bgs/PNG/Battleground2/Bright/floor.png" id="2_0nx85"]
+[ext_resource type="Texture2D" uid="uid://do7utyfnhotfy" path="res://bgs/PNG/Battleground2/Bright/bg.png" id="2_hspeq"]
+[ext_resource type="Texture2D" uid="uid://c075dmtvm5pfy" path="res://bgs/PNG/Battleground2/Bright/mountaims.png" id="3_ge4lj"]
+[ext_resource type="Texture2D" uid="uid://dsbir61hekk0c" path="res://bgs/PNG/Battleground2/Bright/columns&falgs.png" id="4_ge4lj"]
+[ext_resource type="Texture2D" uid="uid://daf206dm7hgt5" path="res://bgs/PNG/Battleground2/Bright/wall@windows.png" id="4_imwtr"]
+[ext_resource type="Texture2D" uid="uid://cyx7bfff3s4bi" path="res://bgs/PNG/Battleground2/Bright/candeliar.png" id="5_k6r3b"]
+[ext_resource type="Texture2D" uid="uid://cig2n6xb3vn4k" path="res://bgs/PNG/Battleground2/Bright/dragon.png" id="7_orijn"]
+[ext_resource type="Texture2D" uid="uid://cuj8inj8cewno" path="res://assets/light/FREE Textures Of Light/64x64/64x64 textures (72).png" id="10_3o704"]
+[ext_resource type="PackedScene" uid="uid://ckqw3s163ehdm" path="res://ui/BattleUI.tscn" id="10_ix1kb"]
+[ext_resource type="Script" uid="uid://bqwh6fqg0o5ky" path="res://assets/light/scripts/candle_light.gd" id="11_3o704"]
+[ext_resource type="Texture2D" uid="uid://dt82603e7q11v" path="res://assets/light/FREE Textures Of Light/128x128/128x128 textures (80).png" id="12_qxxqi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vhck"]
+size = Vector2(20, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0nx85"]
+
+[sub_resource type="Environment" id="Environment_qxxqi"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.1
+glow_blend_mode = 0
+
+[sub_resource type="Gradient" id="Gradient_qxxqi"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_iywnd"]
+gradient = SubResource("Gradient_qxxqi")
+width = 1000
+height = 500
+fill = 2
+
+[node name="MainArena" type="Node2D" unique_id=610357547]
+script = ExtResource("1_6au3l")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=230942784]
+position = Vector2(290, 134)
+color = Color(0.15294118, 0.25490198, 0.7254902, 1)
+texture = ExtResource("12_qxxqi")
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=879797670]
+position = Vector2(314, 176)
+color = Color(0.15294118, 0.25490198, 0.7254902, 1)
+energy = 0.9
+range_layer_min = -6
+range_layer_max = 6
+texture = ExtResource("12_qxxqi")
+
+[node name="PointLight2D3" type="PointLight2D" parent="." unique_id=1576821757]
+light_mask = 15
+visibility_layer = 15
+z_index = 10
+z_as_relative = false
+position = Vector2(350, 147)
+color = Color(0.15294118, 0.25490198, 0.7254902, 1)
+energy = 0.9
+texture = ExtResource("12_qxxqi")
+
+[node name="Candles" type="Node2D" parent="." unique_id=613667415]
+script = ExtResource("11_3o704")
+
+[node name="CandleLight" type="PointLight2D" parent="Candles" unique_id=1131759454]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(200, 150)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight2" type="PointLight2D" parent="Candles" unique_id=1220334443]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(228, 165)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight3" type="PointLight2D" parent="Candles" unique_id=1707090083]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(180, 169)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight4" type="PointLight2D" parent="Candles" unique_id=744799869]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(158, 154)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight5" type="PointLight2D" parent="Candles" unique_id=1053527875]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(126, 165)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight6" type="PointLight2D" parent="Candles" unique_id=701297385]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(102, 164)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight7" type="PointLight2D" parent="Candles" unique_id=398790490]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(86, 163)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight8" type="PointLight2D" parent="Candles" unique_id=1684106090]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(71, 151)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight9" type="PointLight2D" parent="Candles" unique_id=1406535139]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(45, 159)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight24" type="PointLight2D" parent="Candles" unique_id=485575123]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(521, 166)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight10" type="PointLight2D" parent="Candles" unique_id=251651298]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(28, 165)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight12" type="PointLight2D" parent="Candles" unique_id=1747862586]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(408, 167)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight13" type="PointLight2D" parent="Candles" unique_id=996501934]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(427, 159)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight14" type="PointLight2D" parent="Candles" unique_id=899560543]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(455, 168)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight15" type="PointLight2D" parent="Candles" unique_id=300964633]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(475, 161)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight16" type="PointLight2D" parent="Candles" unique_id=1921552813]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(494, 158)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight17" type="PointLight2D" parent="Candles" unique_id=776378023]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(530, 158)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight18" type="PointLight2D" parent="Candles" unique_id=397389341]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(547, 158)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight19" type="PointLight2D" parent="Candles" unique_id=1702987102]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(568, 167)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight20" type="PointLight2D" parent="Candles" unique_id=1966951070]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(586, 162)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight21" type="PointLight2D" parent="Candles" unique_id=1362189887]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(607, 157)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="CandleLight22" type="PointLight2D" parent="Candles" unique_id=101836388]
+process_mode = 3
+light_mask = 3
+z_index = 8
+z_as_relative = false
+position = Vector2(624, 158)
+color = Color(1, 0.6666667, 0, 1)
+energy = 0.8
+range_z_min = -2048
+range_z_max = 2048
+range_layer_min = -4
+range_layer_max = 4
+range_item_cull_mask = 15
+texture = ExtResource("10_3o704")
+
+[node name="Sky" type="ParallaxBackground" parent="." unique_id=1069029165]
+offset = Vector2(320, 180)
+scale = Vector2(0.2, 0.2)
+transform = Transform2D(0.2, 0, 0, 0.2, 320, 180)
+
+[node name="bg" type="ParallaxLayer" parent="Sky" unique_id=500934506]
+position = Vector2(0, 364.99997)
+motion_scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/bg" unique_id=1673908799]
+position = Vector2(0, -415)
+texture = ExtResource("2_hspeq")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sky/bg" unique_id=527921298]
+position = Vector2(1894.9999, -415)
+texture = ExtResource("2_hspeq")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sky/bg" unique_id=749887530]
+position = Vector2(-1794.9999, -415)
+texture = ExtResource("2_hspeq")
+
+[node name="mountains" type="ParallaxLayer" parent="Sky" unique_id=1778596719]
+position = Vector2(0, 364.99997)
+motion_scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Sky/mountains" unique_id=898682020]
+position = Vector2(0, -415)
+texture = ExtResource("3_ge4lj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sky/mountains" unique_id=1636795762]
+position = Vector2(1894.9999, -415)
+texture = ExtResource("3_ge4lj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Sky/mountains" unique_id=1919805803]
+position = Vector2(-1794.9999, -415)
+texture = ExtResource("3_ge4lj")
+
+[node name="Static_bg" type="Node2D" parent="." unique_id=1449449286]
+
+[node name="Wall_bg" type="StaticBody2D" parent="Static_bg" unique_id=1543152118]
+position = Vector2(320, 368.25)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=847837855]
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_imwtr")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=1147715670]
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_imwtr")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Wall_bg" unique_id=148876218]
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_imwtr")
+
+[node name="Floor" type="StaticBody2D" parent="Static_bg" unique_id=1845358947]
+position = Vector2(320, 350)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Floor" unique_id=633964164]
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_0nx85")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Floor" unique_id=765776943]
+texture_filter = 1
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_0nx85")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Floor" unique_id=1260076238]
+texture_filter = 1
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_0nx85")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Static_bg/Floor" unique_id=93779847]
+position = Vector2(0, -76.999985)
+scale = Vector2(33.99, 1)
+shape = SubResource("RectangleShape2D_3vhck")
+
+[node name="Coloumns" type="StaticBody2D" parent="Static_bg" unique_id=1390100646]
+position = Vector2(320, 368.25)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=383803504]
+texture_filter = 1
+position = Vector2(0, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_ge4lj")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=1319782968]
+texture_filter = 1
+position = Vector2(383.99997, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_ge4lj")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Coloumns" unique_id=286761725]
+texture_filter = 1
+position = Vector2(-384, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_ge4lj")
+
+[node name="Dragon" type="StaticBody2D" parent="Static_bg" unique_id=33753163]
+position = Vector2(320, 368.25)
+scale = Vector2(1.125, 1.125)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Static_bg/Dragon" unique_id=855417228]
+texture_filter = 2
+position = Vector2(0, -138.8889)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_orijn")
+
+[node name="Candeliars" type="StaticBody2D" parent="Static_bg" unique_id=649957322]
+position = Vector2(320, 336)
+collision_mask = 0
+
+[node name="Sprite2D2" type="Sprite2D" parent="Static_bg/Candeliars" unique_id=1657341533]
+position = Vector2(270, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_k6r3b")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Static_bg/Candeliars" unique_id=283290704]
+position = Vector2(-270, -140)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_k6r3b")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1276605743]
+position = Vector2(320, 200)
+zoom = Vector2(1.67, 1.67)
+limit_left = 0
+limit_right = 640
+position_smoothing_enabled = true
+
+[node name="CameraWalls" type="StaticBody2D" parent="Camera2D" unique_id=1090446348]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Camera2D/CameraWalls" unique_id=298652751]
+position = Vector2(-199, -33)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_0nx85")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Camera2D/CameraWalls" unique_id=730565599]
+position = Vector2(199, -32)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_0nx85")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1648150343]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=1878281493]
+position = Vector2(0, 168)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_0nx85")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls" unique_id=193782973]
+position = Vector2(640, 168.00002)
+scale = Vector2(1, 20)
+shape = SubResource("RectangleShape2D_0nx85")
+
+[node name="BattleUI" parent="." unique_id=746035797 instance=ExtResource("10_ix1kb")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=744961275]
+environment = SubResource("Environment_qxxqi")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=721518293]
+color = Color(0.4633814, 0.50256646, 0.72480285, 1)
+energy = 0.75
+blend_mode = 2
+
+[node name="FightersLight" type="PointLight2D" parent="." unique_id=1882767937]
+light_mask = 2
+position = Vector2(320, 192)
+color = Color(0.7120879, 0.8312397, 0.952138, 1)
+energy = 0.5
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_iywnd")

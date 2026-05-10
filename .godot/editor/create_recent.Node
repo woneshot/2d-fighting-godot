@@ -1,0 +1,15 @@
+AudioStreamPlayer
+TextureRect
+SubViewport
+SubViewportContainer
+CanvasLayer
+Camera2D
+GPUParticles2D
+Sprite2D
+Node2D
+PointLight2D
+ParallaxLayer
+Node
+DirectionalLight2D
+WorldEnvironment
+StaticBody2D

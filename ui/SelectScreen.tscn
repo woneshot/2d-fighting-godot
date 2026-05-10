@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cjfo7r5o0wnns"]
+
+[ext_resource type="FontFile" uid="uid://c1of26t3cbs5h" path="res://assets/fonts/ARCADECLASSIC.TTF" id="1_n0h1t"]
+[ext_resource type="Script" uid="uid://b7x5l3ui8jlxg" path="res://ui/select_screen.gd" id="1_vxvkk"]
+
+[node name="SelectScreen" type="Control" unique_id=2101101195]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vxvkk")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=896883816]
+layer = 5
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1361764933]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.50980395)
+
+[node name="P1_Label" type="Label" parent="CanvasLayer" unique_id=579193211]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -296.0
+offset_right = 224.0
+offset_bottom = -232.0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_n0h1t")
+theme_override_font_sizes/font_size = 24
+text = "P1: KNIGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="P2_Label" type="Label" parent="CanvasLayer" unique_id=1609551886]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -296.0
+offset_right = -32.0
+offset_bottom = -232.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_n0h1t")
+theme_override_font_sizes/font_size = 24
+text = "P2: SAMURAI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stage_Label" type="Label" parent="CanvasLayer" unique_id=1730002010]
+offset_left = 192.0
+offset_top = 160.0
+offset_right = 448.0
+offset_bottom = 224.0
+theme_override_fonts/font = ExtResource("1_n0h1t")
+theme_override_font_sizes/font_size = 32
+text = "STAGE: TEMPLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Help_label" type="Label" parent="CanvasLayer" unique_id=817079349]
+offset_left = 192.0
+offset_top = 320.0
+offset_right = 448.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("1_n0h1t")
+text = "Press Space to start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StagePreview" type="TextureRect" parent="." unique_id=469484950]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 3
+stretch_mode = 6
