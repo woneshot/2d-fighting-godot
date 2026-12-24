@@ -1,17 +1,23 @@
-# 2D Fighting Game Prototype (Godot)
+# 2D Fighting Game Prototype
 
-A functional prototype of a 2D fighting game developed in **Godot Engine**. This project focuses on implementing core fighting game mechanics, state-driven character logic, and frame-dependent interactions.
+**EN.** A Godot 4 prototype exploring the core mechanics of a 2D fighting game: state-driven movement, hitboxes, input buffering and frame-synchronized effects. The project is a work-in-progress gameplay prototype.
 
-## 🛠 Key Features Implemented:
-- **State Machine Architecture:** Managed player states (Idle, Walk, Attack, Block, HitStun) for smooth transitions.
-- **Combat Logic:** Implementation of hitboxes and hurtboxes for accurate collision detection.
-- **Input Buffering:** Basic system for handling rapid player inputs.
-- **VFX & SFX Integration:** Synchronized visual effects and sound triggers with animation frames.
+**RU.** Игровой прототип на Godot 4, посвящённый базовым механикам 2D-файтинга: управлению состояниями, хитбоксам, буферизации ввода и покадровой синхронизации эффектов.
 
-## 🚀 Technical Details:
-- **Engine:** Godot 4.x
-- **Scripting:** GDScript
-- **Focus:** Scalable logic for character abilities and combat feedback.
+## Реализовано
 
-## 📝 Note:
-This is a work-in-progress prototype created to demonstrate logic structure and gameplay feel. Future plans include implementing a combo system and enhanced AI opponents.
+- конечный автомат персонажа: ожидание, ходьба, атака, блок и получение урона;
+- `hitbox` / `hurtbox` для определения попаданий;
+- базовая буферизация быстрых команд;
+- привязка VFX и SFX к кадрам анимации;
+- тестовая сцена и несколько наборов окружения и персонажей.
+
+## Запуск
+
+1. Установите **Godot 4.6**.
+2. Импортируйте [`project.godot`](project.godot).
+3. Нажмите `F5`.
+
+## Статус
+
+Это незавершённый прототип, созданный для проверки игрового ощущения и архитектуры боевой логики. В дальнейшем планируется добавить комбо-систему и полноценных ИИ-противников.
